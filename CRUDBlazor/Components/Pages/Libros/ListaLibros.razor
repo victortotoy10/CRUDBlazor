@@ -1,0 +1,66 @@
+﻿@page "/lista-libros"
+@using CRUDBlazor.Modelos
+@using CRUDBlazor.Repositorio
+@inject IRepositorio Repositorio
+
+
+<h1>ListaLibros</h1>
+<h3 class="text-center">Bienvenido a tu nueva aplicación.<a href="https://www.youtube.com" target="_blank">www.youtube.com</a></h3>
+
+
+<div class="card">
+    <div class ="card-header">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="text-dark">Lista de libros</h2>
+            </div>
+        </div>
+
+    </div>
+    <div class="card-body">
+        <table class="table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Titulo</th>
+                    <th>Descripcion</th>
+                    <th>Autor</th>
+                    <th>paginas</th>
+                    <th>Precio</th>
+                    <th>FechaCreacion</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var libro in listaLibros)
+                {
+                    <tr>
+                        <td>@libro.Id</td>
+                        <td>@libro.Titulo</td>
+                        <td>@libro.Descripcion</td>
+                        <td>@libro.Autor</td>
+                        <td>@libro.Paginas</td>
+                        <td>@libro.Precio</td>
+                        <td>@libro.FechaCreacion.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <button class="btn btn-primary">Editar</button>
+                            <button class="btn btn-danger">Eliminar</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+@code {
+    private List<Libro> listaLibros = new List<Libro>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        listaLibros = await Repositorio.GetLibros();
+    }
+
+}
